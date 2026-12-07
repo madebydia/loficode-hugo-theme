@@ -28,6 +28,7 @@
   content="{{ if .IsPage }}article{{ else }}website{{ end }}"
 />
 <meta property="og:url" content="{{ .Permalink }}" />
+<link rel="canonical" href="{{ .Permalink }}" />
 <meta property="og:site_name" content="{{ .Site.Title }}" />
 {{ with .Site.Params.image }}
 <meta property="og:image" content="{{ . | absURL }}" />
