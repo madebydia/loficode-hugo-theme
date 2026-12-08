@@ -232,6 +232,29 @@ The ambient sounds included with this theme are provided under Creative Commons 
 - **Fire.wav** by TheBoatman - [Freesound](https://freesound.org/s/347706/) - License: Attribution 4.0
 - **Cafe 1** by Rylius - [Freesound](https://freesound.org/s/165280/) - License: Attribution 4.0
 
+## 🚀 Demo deployment and gotchas
+
+The exampleSite demo auto-deploys to GitHub Pages at
+[madebydia.com/loficode-hugo-theme/](https://madebydia.com/loficode-hugo-theme/)
+(subpath of the user-site domain) via `.github/workflows/hugo.yml` on push to
+`main`. It builds `exampleSite/` with Hugo Extended 0.163.0 and
+`--panicOnWarning --printUnusedTemplates --printPathWarnings`: **any Hugo
+warning fails the build**.
+
+Rules that have bitten before:
+
+- `relLangURL`/`relURL` do NOT prepend the baseURL subpath. Search, Load More,
+  and ambient-audio JS must take paths injected from templates (data
+  attributes), never hardcode `/`-rooted paths — hardcoded paths broke search,
+  Load More, and all sounds on the subpath demo.
+- Demo-only params (e.g. `demoBanner`) go in `exampleSite/hugo.toml` in their
+  own `[params]` table — nested under `[pagination]` they silently do nothing.
+  Parse TOML after config edits.
+- The head partial outputs og:image/twitter:image (screenshot default); keep
+  those tags when editing `head.html`.
+- No placeholder social links in the demo config (a `twitter.com/example`
+  link shipped live once).
+
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
