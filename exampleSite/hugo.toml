@@ -29,6 +29,7 @@ enableEmoji = true
   path = "page"
 
 [params]
+  image = "images/screenshot.png"
   demoBanner = true
   description = "A cozy example site showcasing the LofiCode Hugo theme"
   tagline = "Coding with coffee and lo-fi beats ☕🎵"
